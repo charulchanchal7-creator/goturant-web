@@ -5,7 +5,17 @@
       "namespace": "android_app",
       "package_name": "in.goturant.passenger",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_YOUR_RELEASE_JKS_SHA256_FINGERPRINT"
+        "FE:0F:0B:05:E3:25:5D:E8:B8:F9:16:83:B5:83:3B:DE:FE:68:EF:F3:74:CF:BE:78:57:6A:DB:A0:8F:D7:BB:E3"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.goturant.captain",
+      "sha256_cert_fingerprints": [
+        "FE:0F:0B:05:E3:25:5D:E8:B8:F9:16:83:B5:83:3B:DE:FE:68:EF:F3:74:CF:BE:78:57:6A:DB:A0:8F:D7:BB:E3"
       ]
     }
   }
