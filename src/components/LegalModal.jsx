@@ -24,7 +24,7 @@ const CONTENT = {
   },
   contact: {
     title: 'Contact GoTurant Support',
-    body: 'Need help with a ride, Captain KYC onboarding, or wallet UTR verification? Reach out directly via Help & Support inside the GoTurant Passenger or GoTurant Captain app, or email support@goturant.com.',
+    body: 'Need help with a ride, Captain KYC onboarding, or wallet UTR verification? Reach out directly via Help & Support inside the GoTurant Passenger or GoTurant Captain app, or visit https://goturant.dpdns.org.',
   },
 };
 

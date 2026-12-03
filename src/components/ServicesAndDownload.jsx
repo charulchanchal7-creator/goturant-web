@@ -200,7 +200,7 @@ export function BlackFooter({ passengerPlayUrl, passengerAppStoreUrl, captainPla
           <Instagram size={20} />
         </div>
         <div style={{ color: '#9ca3af', fontSize: 12 }}>
-          © {new Date().getFullYear()} GoTurant Mobility • goturant.com
+          © {new Date().getFullYear()} GoTurant Mobility • goturant.dpdns.org
         </div>
       </div>
     </footer>

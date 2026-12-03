@@ -1,4 +1,4 @@
-name: Deploy GoTurant Website (goturant.com)
+name: Deploy GoTurant Website (goturant.dpdns.org)
 
 on:
   push:
