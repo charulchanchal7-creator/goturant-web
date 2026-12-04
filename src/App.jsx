@@ -75,6 +75,21 @@ export default function App() {
     if (refInput) localStorage.setItem('goturant_ref', refInput);
   }, [refInput]);
 
+  useEffect(() => {
+    const mapHash = () => {
+      const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (h === 'contact') setLegalTopic('contact');
+      else if (h === 'privacy') setLegalTopic('privacy');
+      else if (h === 'refund') setLegalTopic('refund');
+      else if (h === 'terms') setLegalTopic('customer_terms');
+      else if (h === 'about') setLegalTopic('about');
+      else if (h === 'safety') setLegalTopic('safety');
+    };
+    mapHash();
+    window.addEventListener('hashchange', mapHash);
+    return () => window.removeEventListener('hashchange', mapHash);
+  }, []);
+
   const detectGps = useCallback(() => {
     if (!navigator.geolocation) {
       setPickupQuery('Current City Center');
@@ -347,6 +362,12 @@ export default function App() {
     settings.captain_play_store_url ||
     settings.captain_apk_url ||
     'https://github.com/charulchanchal7-creator/safargo-captain/actions/runs/46789005006';
+
+  const contactInfo = {
+    email: settings.support_email || 'support@goturant.dpdns.org',
+    phone: settings.support_phone || '+919236780472',
+    address: settings.office_address || 'Faridapur, Kasolar, Kanpur Dehat, 209715, Uttar Pradesh',
+  };
 
   return (
     <div>
@@ -687,6 +708,7 @@ export default function App() {
         passengerPlayUrl={passengerApkOrStore}
         passengerAppStoreUrl={passengerAppleOrWeb}
         captainPlayUrl={captainApkOrStore}
+        contactInfo={contactInfo}
         onOpenLegal={(topic) => setLegalTopic(topic)}
         onScrollBook={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       />
@@ -770,7 +792,7 @@ export default function App() {
         </div>
       )}
 
-      <LegalModal topicKey={legalTopic} onClose={() => setLegalTopic(null)} />
+      <LegalModal topicKey={legalTopic} contactInfo={contactInfo} onClose={() => setLegalTopic(null)} />
     </div>
   );
 }

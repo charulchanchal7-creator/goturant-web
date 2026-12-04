@@ -135,7 +135,11 @@ export function DownloadNowSection({ passengerUrl, captainUrl }) {
   );
 }
 
-export function BlackFooter({ passengerPlayUrl, passengerAppStoreUrl, captainPlayUrl, onOpenLegal, onScrollBook }) {
+export function BlackFooter({ passengerPlayUrl, passengerAppStoreUrl, captainPlayUrl, contactInfo, onOpenLegal, onScrollBook }) {
+  const email = (contactInfo?.email || 'support@goturant.dpdns.org').trim();
+  const phone = (contactInfo?.phone || '+919236780472').trim();
+  const address = (contactInfo?.address || 'Faridapur, Kasolar, Kanpur Dehat, 209715, Uttar Pradesh').trim();
+
   return (
     <footer className="black-footer">
       <div className="container">
@@ -175,6 +179,7 @@ export function BlackFooter({ passengerPlayUrl, passengerAppStoreUrl, captainPla
             <button className="footer-link-btn" onClick={() => onOpenLegal('safety')}>Safety Shield</button>
             <button className="footer-link-btn" onClick={() => onOpenLegal('contact')}>Contact Us</button>
             <button className="footer-link-btn" onClick={() => onOpenLegal('privacy')}>Privacy Policy</button>
+            <button className="footer-link-btn" onClick={() => onOpenLegal('refund')}>Refund &amp; Cancellation Policy</button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <button className="footer-link-btn" onClick={() => onOpenLegal('customer_terms')}>
@@ -189,6 +194,34 @@ export function BlackFooter({ passengerPlayUrl, passengerAppStoreUrl, captainPla
             <button className="footer-link-btn" onClick={() => onOpenLegal('captain_terms')}>
               Captain Terms - Auto, E-Rickshaw &amp; Cab
             </button>
+          </div>
+        </div>
+
+        <div
+          id="contact"
+          style={{
+            background: '#18181b',
+            border: '1px solid #27272a',
+            borderRadius: 14,
+            padding: '14px 16px',
+            marginBottom: 22,
+            textAlign: 'left',
+            fontSize: 13,
+            color: '#e5e7eb',
+            lineHeight: 1.7,
+          }}
+        >
+          <div style={{ fontWeight: 800, color: '#facc15', marginBottom: 4 }}>Contact &amp; Registered Office</div>
+          <div>
+            <strong>Support Email:</strong>{' '}
+            <a href={`mailto:${email}`} style={{ color: '#93c5fd', textDecoration: 'none' }}>{email}</a>
+          </div>
+          <div>
+            <strong>Support Phone:</strong>{' '}
+            <a href={`tel:${phone}`} style={{ color: '#93c5fd', textDecoration: 'none' }}>{phone}</a>
+          </div>
+          <div>
+            <strong>Office Address:</strong> {address}
           </div>
         </div>
 
